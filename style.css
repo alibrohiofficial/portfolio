@@ -280,3 +280,10 @@ section#work h2 ~ span {
     display: none !important;
 }
 }
+
+
+section#work .bar {
+    display: none !important;
+}
+
+
