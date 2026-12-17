@@ -18,7 +18,7 @@ $('#more').hidden=m.length<=limit;$('#count').textContent=m.length?m.length+' pr
 ['q','cat','sort'].forEach(i=>document.getElementById(i).oninput=()=>{limit=9;show()});
 $$('#filter button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;limit=9;press('#filter',b);show()});
 $('#more').onclick=()=>{limit+=9;show()};show();
-$$('.card').forEach(c=>c.onclick=()=>{$('#vn').textContent=c.dataset.name;$('#vi').src=c.dataset.src;$('#vi').alt=c.dataset.n;$('#view').showModal();$('#view').scrollTop=0});
+$$('.card').forEach(c=>c.onclick=()=>{$('#vn').textContent=c.dataset.n;$('#vi').src=c.dataset.src;$('#vi').alt=c.dataset.n;$('#view').showModal();$('#view').scrollTop=0});
 // coverflow
 const car=$('#car'),cf=[...car.children],N=cf.length;let cur=0,x0=null,swiped=false;
 const dots=cf.map((c,i)=>{const d=$('#dots').appendChild(document.createElement('button'));d.ariaLabel='Slide '+(i+1);d.onclick=()=>set(i);return d});
@@ -46,7 +46,7 @@ if(!calm){const w=['Shopify stores','WordPress websites','custom plugins','fast,
 
 // counters, scroll effects, ripple
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);if(calm)return;const b=e.target,n=+b.dataset.n;let s;requestAnimationFrame(function f(t){s??=t;const p=Math.min((t-s)/1600,1);b.textContent=Math.round(n*(1-(1-p)**3))+'+';if(p<1)requestAnimationFrame(f)})}));
-$$('[data-n]').forEach(b=>co.observe(b));
+$$('.stats [data-n]').forEach(b=>co.observe(b));
 const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight,t=$('#top'),l=$('#tl'),r=l.getBoundingClientRect();t.style.setProperty('--p',scrollY/h*360+'deg');t.classList.toggle('on',scrollY>500);l.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=b.appendChild(document.createElement('span'));s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';setTimeout(()=>s.remove(),600)});
