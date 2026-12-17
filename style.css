@@ -357,6 +357,8 @@ input, select {
 form label {font-size: 14px !important;}
 
 dialog#quote button.round.x {width: 35px !important;height: 35px !important;}
+
+nav #links.open {width: 100%;gap: 13px !important;margin-top: 8px !important;padding-left: 0 !important;}
                         
 }
 
@@ -506,6 +508,8 @@ input, select {
 form label {font-size: 14px !important;}
 
 dialog#quote button.round.x {width: 35px !important;height: 35px !important;}
+
+nav #links.open {width: 100%;gap: 13px !important;margin-top: 8px !important;padding-left: 0 !important;}
                         
 }
 
