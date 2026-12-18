@@ -204,9 +204,8 @@ div#links {
 
 dialog#quote button.round.x {
     position: absolute;
-    top: 10px;
-    right: 16px;
-    background: #500000;
+    top: 18px;
+    right: 22px;
 }
 
 section#work button.card.glass.item {
@@ -662,6 +661,29 @@ section#work .bar {
   .gr-win{overflow-x:auto;mask-image:none}
   .js .nv{opacity:1;translate:none}
   .gauge .gp{transition:none}
+}
+
+dialog#quote {
+    border: 2px solid #6ff0d8 !important;
+    border-top-width: 6px !important;
+    border-radius: 15px !important;
+    padding: 25px 25px 35px 25px !important;
+}
+
+dialog#quote h2 {
+    padding-bottom: 20px !important;
+    position: relative;
+    margin-bottom: 10px !important;
+}
+
+dialog#quote h2::after {
+    content: '';
+    background: linear-gradient(90deg,#fff,#6ff0d8,#f4c76b,#fff) 0/300%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
 }
 
 
