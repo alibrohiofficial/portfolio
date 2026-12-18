@@ -340,14 +340,14 @@ html {overflow-x: hidden !important;}
 
 
 
-form h2 {font-size: 28px !important;width: 72%;margin: 0 0 8px 0 !important;}
+form h2 {font-size: 25px !important;width: 82%;margin: 0 0 8px 0 !important;}
 
 input, select {
     font-size: 13px !important;
-    height: 45px !important;
+    height: 40px !important;
 }
 
-form label {font-size: 14px !important;}
+form label {font-size: 13px !important;}
 
 dialog#quote button.round.x {width: 35px !important;height: 35px !important;}
 
@@ -859,6 +859,36 @@ dialog#view header button.btn.x {
     width: 80px !important;
 }
 
+dialog#view header b#vn {font-size: 14px !important;line-height: 20px !important;}
+
+dialog#view header {
+    padding: 7px 12px !important;
+}
+
+dialog#view header button.btn.x {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+    width: 80px !important;
+}
+
+dialog#quote {
+    border: 0px solid #6ff0d8 !important;
+    border-top-width: 6px !important;
+    padding: 12px 12px  24px 12px !important;
+}
+
+dialog#quote button.round.x {
+    top: 15px !important;
+    right: 12px !important;
+}
+
+form#form {
+    gap: 10px !important;
+}
+
+form#form button.btn {
+    padding: 12px 20px !important;
+}
 	
 }
 
