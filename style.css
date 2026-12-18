@@ -668,6 +668,6 @@ section#work .bar {
 
 section#reviews .rv, section#reviews .nv { opacity: 1 !important; transform: none !important; }
 
-section#reviews {
+body section#reviews {
     padding-top: 0 !important;
 }
