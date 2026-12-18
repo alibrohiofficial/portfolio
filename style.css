@@ -707,3 +707,45 @@ section#reviews .rv, section#reviews .nv { opacity: 1 !important; transform: non
 body section#reviews {
     padding-top: 0 !important;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+dialog#view::-webkit-scrollbar {
+	width: 0px;
+}
+
+dialog#view::-webkit-scrollbar-thumb {
+	border-radius: 0;
+	-webkit-box-shadow: inset 0 0 6px rgb(0 0 0 / 0%);
+	background-color: #00000000;
+}
+
+dialog#view {
+    border-radius: 10px !important;
+}
+
+dialog#view header {
+    background: linear-gradient(  90deg,  #6eebd4,  #f4c86c,  #F4C76B,  #FFFFFF) !important;
+    padding: 16px 25px !important;
+}
+
+dialog#view header b#vn {
+    font-size: 20px !important;
+    color: #000 !important;
+}
+
+dialog#view header button.btn.x {
+    background: #000 !important;
+    border: unset !important;
+    padding: 4px 20px !important;
+}
+
