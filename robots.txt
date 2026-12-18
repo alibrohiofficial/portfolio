@@ -1,1 +1,3 @@
-
+User-agent: *
+Allow: /
+Sitemap: https://alibrohiofficial.github.io/portfolio/sitemap.xml
