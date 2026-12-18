@@ -1,6 +1,6 @@
 const RATE=278; // 1 USD = PKR (yahan se rate badlein)
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r=$('#rate'); if(r) r.textContent=RATE;
+document.documentElement.classList.add('js');
 $('#rate').textContent=RATE;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.1});
 $$('.rv').forEach(e=>io.observe(e));
