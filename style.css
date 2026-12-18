@@ -394,7 +394,23 @@ footer{display:flex;flex-direction:column;align-items:center;gap:14px;margin:30p
 #faq h2{margin-inline:auto;text-align:center}.faq{max-width:920px;margin:auto;display:grid;gap:14px}.faq details{padding:0 22px}.faq details:hover{translate:0 -3px}.faq details[open]{border-color:#f4c76b}
 .faq summary{display:flex;align-items:center;gap:14px;padding:18px 0;font-weight:700;cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary span{flex:1}.fi{width:44px;height:44px;margin:0;padding:10px;border-radius:14px;background:#6ff0d820;color:#6ff0d8;transition:.4s}.faq [open] .fi{background:#f4c76b;color:#132a27;rotate:360deg}.fi path{stroke-dasharray:1;animation:draw 2.4s infinite alternate}
 .faq summary i{position:relative;width:18px;height:18px;flex:none}.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:currentColor;transition:.35s}.faq summary i::after{rotate:90deg}.faq [open] i::after{rotate:0deg}.faq p{padding:0 0 20px 58px;color:var(--mute);animation:up .45s both}
-@media(max-width:600px){.faq details{padding:0 14px}.faq p{padding-left:0}
+
+
+section#pricing .plans {
+    grid-template-columns: repeat(3, minmax(min(100%, 310px), 1fr));
+}
+
+
+@media(max-width:600px){
+
+    section#pricing .plans {
+    grid-template-columns: repeat(1, minmax(min(100%, 310px), 1fr));
+}
+
+    
+    .faq details{padding:0 14px}.faq p{padding-left:0}
+
+                        
 section#work h2 ~ span {
     display: none !important;
 }
