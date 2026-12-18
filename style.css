@@ -275,7 +275,7 @@ button#menu svg {
 }
 
 header.hero.wrap {
-    padding-top: 65px !important;
+    padding-top: 60px !important;
 }
 
 .hero > div > p {font-size: 16px !important;}
@@ -291,14 +291,14 @@ header.hero.wrap {
 }
 
 div#car {
-    height: 285px !important;
+    height: 350px !important;
     background: transparent !important;
 }
 
 .mq {
     padding-top: 20px !important;
 }
-section#work div#car button.card.glass {border-bottom-width: 4px !important;}
+section#work div#car button.card.glass {border-bottom-width: 2px !important;}
 
 div#dots {
     margin-top: -6px;
@@ -337,11 +337,7 @@ p.copy {
 }
 
 html {overflow-x: hidden !important;}
-                       
-.wrap {
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-}
+
 
 
 form h2 {font-size: 28px !important;width: 72%;margin: 0 0 8px 0 !important;}
@@ -747,5 +743,106 @@ dialog#view header button.btn.x {
     background: #000 !important;
     border: unset !important;
     padding: 4px 20px !important;
+}
+
+
+
+
+
+
+
+@media(max-width: 780px) {
+section#work .wrap button {
+    padding: 2px 20px !important;
+}
+
+section#work .wrap .grid {
+    grid-template-columns: repeat(2, minmax(min(100%, 100px), 1fr)) !important;
+    gap: 12px !important;
+    padding: 0 !important;
+}
+
+section#work .wrap .grid button.card span.shot {
+    aspect-ratio: 2 / 3.2;
+    border-radius: 8px !important;
+    border: 1px solid #000000 !important;
+}
+
+section#pricing div#cms  button {
+    padding: 5px 22px !important;
+}
+
+section#pricing article.glass.plan {
+    padding: 20px !important;
+    gap: 6px !important;
+}
+section#pricing article.glass.plan button.btn.order {
+    padding: 8px 20px !important;
+    font-size: 15px !important;
+}
+
+section#skills h2 {
+    margin-bottom: 18px !important;
+}
+
+section#skills  .glass.sk.rv.on {
+    padding: 20px 20px !important;
+    border-radius: 15px !important;
+}
+
+section#skills .glass.sk.rv.on h3 {
+    font-size: 18px !important;
+    line-height: 28px !important;
+    margin: 5px 0 20px !important;
+    width: 80%;
+}
+
+section#skills .glass.sk.rv.on  p.chips {gap: 6px !important;}
+
+section#skills .glass.sk.rv.on p.chips span {
+    font-size: 13px !important;
+    padding: 6px 16px !important;
+    border-radius: 10px !important;
+    display: flex;
+    align-items: center;
+    line-height: 20px;
+}
+
+section#experience  li.rv.on  time {
+    font-size: 13px !important;
+    padding: 6px 20px !important;
+}
+
+
+section#experience li.rv.on  .glass.box {
+    border-radius: 10px !important;
+}
+
+section#experience li.rv.on  .glass.box  p {font-size: 11px !important;margin-top: 6px !important;}
+
+body section#reviews {
+    padding-top: 30px !important;
+}
+
+body section#reviews h2 {
+    margin-bottom: -10px !important;
+}
+
+section#reviews .rv, section#reviews .nv {border-radius: 12px !important;margin-bottom: 14px !important;}
+
+section#reviews a.btn.main {
+    width: 100% !important;
+    text-align: center;
+    padding: 8px 20px !important;
+    font-size: 12px !important;
+}
+
+section#reviews  p {
+    font-size: 13px !important;
+}
+    header.hero.wrap p.btns {margin-bottom: 20px !important;gap: 12px !important;}
+header.hero.wrap p.btns a.btn, header.hero.wrap p.btns button {padding: 8px 28px !important;}
+
+    
 }
 
