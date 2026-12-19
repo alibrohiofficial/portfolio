@@ -912,14 +912,12 @@ form#form button.btn {
     padding: 10px 20px !important;
 	border-radius: 14px;
     border: unset;
+	background: linear-gradient( 90deg, #6eebd4, #f4c86c, #F4C76B, #FFFFFF) !important;
 }
 	
 form#form .btn::before {
    background: linear-gradient( 90deg, #6eebd4, #f4c86c, #F4C76B, #FFFFFF) !important;
 }
-
-
-
 	
 }
 
