@@ -770,7 +770,7 @@ dialog#quote::-webkit-scrollbar-thumb
 	background-color: #d6292900;
 }
 
-input, select, textarea {border-color: #fff !important;}
+input, select, textarea {border-color: #ffffff3b !important;}
 
 
 @media(max-width: 780px) {
