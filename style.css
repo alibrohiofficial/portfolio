@@ -1,6 +1,19 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
 :root{--ink:#effffb;--mute:#a9cbc6;--aqua:#6ff0d8;--gold:#f4c76b;--line:#ffffff24;color-scheme:dark}
 body{font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:radial-gradient(700px 600px at 85% 5%,#0f7a73aa,transparent),radial-gradient(600px 600px at 0 45%,#0b5f6b77,transparent),radial-gradient(700px 700px at 90% 80%,#6b561f44,transparent),#031716 fixed;overflow-x:hidden}
+  #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, rgb(110, 235, 212), rgb(244, 200, 108), rgb(244, 199, 107), rgb(255, 255, 255)) 0% 0% / 300% 300% !important;
+            transform: scaleX(0);
+            transform-origin: left;
+            z-index: 9999;
+            pointer-events: none;
+          }
+
 h1,h2,h3,.logo,.price,.stats b{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}h1{font-size:clamp(3.2rem,9vw,6.5rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:24px}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}
 .wrap{width:min(1160px,92%);margin-inline:auto}section{padding-block:100px}.center{text-align:center;margin-top:34px}.note{color:var(--mute);margin-top:22px}.sr{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
