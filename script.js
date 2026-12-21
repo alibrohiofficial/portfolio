@@ -1,3 +1,4 @@
+
 const RATE=278; // 1 USD = PKR (yahan se rate badlein)
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
@@ -50,3 +51,18 @@ $$('.stats [data-n]').forEach(b=>co.observe(b));
 const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight,t=$('#top'),l=$('#tl'),r=l.getBoundingClientRect();t.style.setProperty('--p',scrollY/h*360+'deg');t.classList.toggle('on',scrollY>500);l.style.setProperty('--f',Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=b.appendChild(document.createElement('span'));s.className='rip';s.style.left=e.clientX-r.left+'px';s.style.top=e.clientY-r.top+'px';setTimeout(()=>s.remove(),600)});
+
+
+
+const bar = document.getElementById('progress-bar');
+function updateBar() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+  bar.style.transform = `scaleX(${progress})`;
+}
+window.addEventListener('scroll', updateBar, { passive: true });
+window.addEventListener('resize', updateBar);
+window.addEventListener('load', updateBar);
+updateBar();
+
+
