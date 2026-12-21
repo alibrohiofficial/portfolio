@@ -66,3 +66,124 @@ window.addEventListener('load', updateBar);
 updateBar();
 
 
+
+
+
+(() => {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Settings: yahan se animation control karein =====
+  const CFG = {
+    density: 11000,   // kam number = zyada particles
+    maxCount: 160,
+    linkDist: 140,    // lines kitni door tak judein
+    speed: 0.35,
+    mouseDist: 200,
+    colors: ['rgb(110,235,212)','rgb(244,200,108)','rgb(244,199,107)','rgb(255,255,255)']
+  };
+
+  let W, H, dots = [], last = 0;
+  const mouse = { x: -9999, y: -9999 };
+
+  function makeDot() {
+    const depth = 0.4 + Math.random() * 0.6;   // 3D jaisi gehrai
+    const angle = Math.random() * Math.PI * 2;
+    return {
+      x: Math.random() * W, y: Math.random() * H,
+      vx: Math.cos(angle) * CFG.speed * depth,
+      vy: Math.sin(angle) * CFG.speed * depth,
+      r: 0.8 + depth * 1.6, depth
+    };
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(CFG.maxCount, Math.round(W * H / CFG.density));
+    dots = Array.from({ length: count }, makeDot);
+    if (still) draw(0, 0);
+  }
+
+  // CSS jaisa 300% wide, aage peeche behta gradient
+  function flowingGradient(t) {
+    const p = (1 - Math.cos(t / 8000 * Math.PI * 2)) / 2;
+    const x = -2 * W * p;
+    const g = ctx.createLinearGradient(x, 0, x + 3 * W, 0);
+    CFG.colors.forEach((c, i) => g.addColorStop(i / (CFG.colors.length - 1), c));
+    return g;
+  }
+
+  function line(a, b, alpha, width) {
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  }
+
+  function draw(t, step) {
+    ctx.clearRect(0, 0, W, H);
+    const paint = flowingGradient(t);
+    ctx.strokeStyle = ctx.fillStyle = paint;
+
+    for (const d of dots) {
+      d.x += d.vx * step; d.y += d.vy * step;
+      if (d.x < 0 || d.x > W) { d.vx *= -1; d.x = Math.max(0, Math.min(W, d.x)); }
+      if (d.y < 0 || d.y > H) { d.vy *= -1; d.y = Math.max(0, Math.min(H, d.y)); }
+    }
+
+    for (let i = 0; i < dots.length; i++) {
+      const a = dots[i], near = [];
+      for (let j = i + 1; j < dots.length; j++) {
+        const b = dots[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < CFG.linkDist) {
+          line(a, b, (1 - dist / CFG.linkDist) * 0.55 * a.depth, 0.8);
+          near.push(b);
+        }
+      }
+      // Geometric effect: qareebi points se halke triangles
+      if (near.length > 1) {
+        ctx.globalAlpha = 0.035;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(near[0].x, near[0].y);
+        ctx.lineTo(near[1].x, near[1].y);
+        ctx.fill();
+      }
+
+      // Mouse ke saath connection
+      const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+      if (md < CFG.mouseDist) line(a, mouse, (1 - md / CFG.mouseDist) * 0.9, 1.2);
+
+      // Dot aur us ka glow
+      ctx.globalAlpha = 0.12;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r * 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.9;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(t) {
+    const step = Math.min((t - last) / 16.67, 3);   // har screen par same speed
+    last = t;
+    draw(t, step);
+    requestAnimationFrame(loop);
+  }
+
+  addEventListener('resize', resize);
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('pointerup', e => { if (e.pointerType === 'touch') mouse.x = mouse.y = -9999; });
+  document.documentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+
+  resize();
+  if (!still) requestAnimationFrame(loop);
+})();
+
+
