@@ -8,7 +8,7 @@ $$('.rv').forEach(e=>io.observe(e));
 $('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#links').classList.toggle('open'));
 $$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
 // projects
-let filter='all',limit=8;
+let filter='all',limit=12;
 const press=(g,b)=>$$(g+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const all=$$('.item');
 function show(){const t=$('#q').value.toLowerCase(),g=$('#cat').value,dir=+$('#sort').value;
@@ -16,9 +16,9 @@ const list=dir?[...all].sort((a,b)=>dir*a.title.localeCompare(b.title)):all;
 const m=list.filter(c=>(filter==='all'||c.dataset.k===filter)&&(!g||c.dataset.g.includes(g))&&c.title.toLowerCase().includes(t));
 list.forEach(c=>{$('.grid').append(c);c.hidden=!m.slice(0,limit).includes(c)});
 $('#more').hidden=m.length<=limit;$('#count').textContent=m.length?m.length+' projects':'No projects found. Try another search or category.'}
-['q','cat','sort'].forEach(i=>document.getElementById(i).oninput=()=>{limit=8;show()});
-$$('#filter button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;limit=8;press('#filter',b);show()});
-$('#more').onclick=()=>{limit+=8;show()};show();
+['q','cat','sort'].forEach(i=>document.getElementById(i).oninput=()=>{limit=12;show()});
+$$('#filter button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;limit=12;press('#filter',b);show()});
+$('#more').onclick=()=>{limit+=12;show()};show();
 $$('.card').forEach(c=>c.onclick=()=>{$('#vn').textContent=c.dataset.n;$('#vi').src=c.dataset.src;$('#vi').alt=c.dataset.n;$('#view').showModal();$('#view').scrollTop=0});
 // coverflow
 const car=$('#car'),cf=[...car.children],N=cf.length;let cur=0,x0=null,swiped=false;
