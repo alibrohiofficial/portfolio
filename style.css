@@ -248,7 +248,7 @@ section#work small {
 }
 
 section#work div#car span.shot {
-    aspect-ratio: 3 / 3.2 !important;
+    aspect-ratio: 2.6 / 3.2 !important;
     border-radius: 10px !important;
 }
 
@@ -396,7 +396,7 @@ h1,h2{width:fit-content;background:linear-gradient(90deg,#fff,#6ff0d8,#f4c76b,#f
 .orbit{position:absolute;inset:-28px;z-index:2;pointer-events:none;animation:spin 20s linear infinite}@keyframes spin{to{rotate:360deg}}.orbit .ic{position:absolute;width:44px;height:44px;padding:10px;border-radius:50%;background:#0b3a37;color:#f4c76b;animation:spin 20s linear infinite reverse}.orbit .ic:nth-child(1){top:0;left:45%}.orbit .ic:nth-child(2){left:0;top:65%}.orbit .ic:nth-child(3){right:0;top:65%}
 .stats{display:grid;gap:18px;padding:0}.stats p{padding:26px 12px}.stats .big{display:block;margin-inline:auto;animation:float 4s ease-in-out infinite}
 .box{transition:.35s}.box:hover{border-color:#6ff0d8;box-shadow:0 0 34px #6ff0d844;translate:0 -5px}
-.flow{position:relative;height:585px;perspective:1300px;transform-style:preserve-3d;overflow:hidden;touch-action:pan-y;user-select:none}.flow img{-webkit-user-drag:none}.flow .card{position:absolute;left:50%;top:20px;width:min(440px,72vw);transition:transform .7s,opacity .7s;background:#0b302e}.flow .mid{border-color:#f4c76b;box-shadow:0 30px 70px #000a}
+.flow{position:relative;height:600px;perspective:1300px;transform-style:preserve-3d;overflow:hidden;touch-action:pan-y;user-select:none}.flow img{-webkit-user-drag:none}.flow .card{position:absolute;left:50%;top:20px;width:min(440px,72vw);transition:transform .7s,opacity .7s;background:#0b302e}.flow .mid{border-color:#f4c76b;box-shadow:0 30px 70px #000a}
 #dots{display:flex;justify-content:center;gap:8px;margin-bottom:20px}#dots button{width:10px;height:10px;border:0;border-radius:10px;background:#ffffff44;transition:.3s}#dots .on{width:30px;background:#f4c76b}
 .bar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:-8px}.bar>*{margin:0}#filter{display:flex;width:max-content;max-width:100%}#count{margin:10px 0 18px}
 .card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -799,6 +799,19 @@ dialog#quote::-webkit-scrollbar-thumb
 input, select, textarea {border-color: #ffffff3b !important;}
 
 
+body section#work div#car button.card.glass {box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px !important;border: 1px solid #000 !important;border-radius: 10px !important;}
+
+button#more {
+    padding: 4px 25px !important;
+    font-size: 15px !important;
+}
+
+div#filter button, div#cms button {
+    padding: 6px 25px !important;
+}
+
+
+
 @media(max-width: 780px) {
 section#work .wrap button {
     padding: 2px 20px !important;
@@ -946,4 +959,7 @@ form#form .btn::before {
 }
 	
 }
+
+
+
 
