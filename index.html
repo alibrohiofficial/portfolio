@@ -91,32 +91,6 @@
       gtag('js', new Date());
       gtag('config', 'G-ESTF232CD0');
     </script>
-    <style>
-          #progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, rgb(110, 235, 212), rgb(244, 200, 108), rgb(244, 199, 107), rgb(255, 255, 255)) 0% 0% / 300% 300% !important;
-            transform: scaleX(0);
-            transform-origin: left;
-            z-index: 9999;
-            pointer-events: none;
-          }
-      </style>
-      <script>
-        const bar = document.getElementById('progress-bar');
-        function updateBar() {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-          bar.style.transform = `scaleX(${progress})`;
-        }
-        window.addEventListener('scroll', updateBar, { passive: true });
-        window.addEventListener('resize', updateBar);
-        window.addEventListener('load', updateBar);
-        updateBar();
-      </script>
 
 </head>
 
