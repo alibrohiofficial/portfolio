@@ -248,7 +248,7 @@ section#work small {
 }
 
 section#work div#car span.shot {
-    aspect-ratio: 2.6 / 3.2 !important;
+    aspect-ratio: 1.6 / 3.2 !important;
     border-radius: 10px !important;
 }
 
@@ -905,7 +905,7 @@ section#reviews  p {
 header.hero.wrap p.btns a.btn, header.hero.wrap p.btns button {padding: 8px 28px !important;}
 
 body div#car {
-    height: 357px !important;
+    height: 580px !important;
     background: transparent !important;
 }   
 dialog#view header b#vn {font-size: 14px !important;line-height: 20px !important;}
