@@ -871,6 +871,12 @@ div#wp ul::-webkit-scrollbar-thumb
     font-size: 12px !important;
 }
 
+
+#dots button {
+    height: 6px !important;
+    border-radius: 2px !important;
+}
+
 @media(max-width: 780px) {
 section#work .wrap button {
     padding: 2px 20px !important;
@@ -1020,6 +1026,11 @@ form#form .btn::before {
 	section#work div#car span.shot {
     aspect-ratio: 1.6 / 3.2 !important;
 }
+
+	#dots button {
+	    height: 3px !important;
+	    border-radius: 2px !important;
+	}
 	
 }
 
