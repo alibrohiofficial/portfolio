@@ -1017,6 +1017,10 @@ form#form .btn::before {
    background: linear-gradient( 90deg, #6eebd4, #f4c86c, #F4C76B, #FFFFFF) !important;
 }
 	
+	section#work div#car span.shot {
+    aspect-ratio: 1.6 / 3.2 !important;
+}
+	
 }
 
 
