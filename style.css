@@ -1,5 +1,24 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
 :root{--ink:#effffb;--mute:#a9cbc6;--aqua:#6ff0d8;--gold:#f4c76b;--line:#ffffff24;color-scheme:dark}
+
+  #ab-pre{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;overflow:hidden; background: rgb(3 23 22 / 35%);     backdrop-filter: blur(10px);
+    clip-path:inset(0);transition:clip-path .9s cubic-bezier(.76,0,.18,1),visibility 0s .9s;
+    animation:abSafe 0s 7s forwards}
+  #ab-pre.done{clip-path:inset(0 0 100% 0);visibility:hidden}
+  html.ab-lock,html.ab-lock body{overflow:hidden!important}
+
+
+  .ab-name{position:relative;font:900 2.5rem/1.2 'Montserrat',system-ui,sans-serif;
+    background:linear-gradient(90deg,rgb(110,235,212),rgb(244,200,108),rgb(244,199,107),rgb(255,255,255)) 0% 0% / 300% 300% !important;
+    -webkit-background-clip:text!important;background-clip:text!important;color:transparent;
+    animation:abIn .8s cubic-bezier(.2,.9,.25,1.3) backwards,abFlow 1.6s ease-in-out infinite alternate}
+
+  @keyframes abIn{from{opacity:0;scale:.6}}
+  @keyframes abFlow{to{background-position:100% 50%}}
+  @keyframes abSafe{to{visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){#ab-pre{transition:none}}
+
+
 body{font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:radial-gradient(700px 600px at 85% 5%,#0f7a73aa,transparent),radial-gradient(600px 600px at 0 45%,#0b5f6b77,transparent),radial-gradient(700px 700px at 90% 80%,#6b561f44,transparent),#031716 fixed;overflow-x:hidden}
   #progress-bar {
             position: fixed;
