@@ -904,7 +904,7 @@ section#work .wrap button {
 }
 
 section#work .wrap .grid {
-    grid-template-columns: repeat(2, minmax(min(100%, 100px), 1fr)) !important;
+    grid-template-columns: repeat(3, minmax(min(100%, 100px), 1fr)) !important;
     gap: 12px !important;
     padding: 0 !important;
 }
