@@ -35,7 +35,7 @@ $$('#cms button').forEach(b=>b.onclick=()=>{press('#cms',b);['shop','wp'].forEac
 $$('.sw input').forEach(i=>i.onchange=()=>{const p=i.closest('.plan').querySelector('.price'),u=+p.dataset.usd;p.textContent=i.checked?'Rs '+(u*RATE).toLocaleString('en-PK'):'$'+u;p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')});
 // popup form
 const q=$('#quote'),f=$('#form'),done=$('#done'),err=$('.err'),send=f.querySelector('[type=submit]');let timer;
-$$('.order').forEach(b=>b.onclick=()=>{clearTimeout(timer);f.hidden=false;done.hidden=true;err.textContent='';f.service.value=b.dataset.s;q.showModal()});
+$$('.order').forEach(b=>b.onclick=()=>{clearTimeout(timer);f.hidden=false;done.hidden=true;err.textContent='';q.showModal()});
 $$('.x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(d=>d.onclick=e=>{if(e.target===d&&d.id==='view')d.close()});
 f.onsubmit=async e=>{e.preventDefault();send.disabled=true;send.textContent='Sending…';err.textContent='';
