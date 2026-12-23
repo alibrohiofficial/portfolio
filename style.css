@@ -877,7 +877,16 @@ div#wp ul::-webkit-scrollbar-thumb
     border-radius: 2px !important;
 }
 
+header.hero.wrap div:first-child {
+    padding-left: 70px;
+}
+
 @media(max-width: 780px) {
+
+	header.hero.wrap div:first-child {
+    padding-left: 0px;
+}
+	
 section#work .wrap button {
     padding: 2px 20px !important;
 }
