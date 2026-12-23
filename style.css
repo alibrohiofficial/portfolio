@@ -881,6 +881,13 @@ header.hero.wrap div:first-child {
     padding-left: 70px;
 }
 
+
+header.hero.wrap a.btn.main {
+    background: linear-gradient(90deg, rgb(110, 235, 212), rgb(244, 200, 108), rgb(244, 199, 107), rgb(255, 255, 255)) 0% 0% / 300% 300% !important;
+    border: unset;
+}
+
+
 @media(max-width: 780px) {
 
 	header.hero.wrap div:first-child {
