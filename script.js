@@ -1,3 +1,24 @@
+(() => {
+  const pre = document.getElementById('ab-pre'),
+        root = document.documentElement,
+        start = performance.now(),
+        MIN = 2000,   // kam az kam itni der dikhe (ms)
+        MAX = 5000;   // slow internet par is se zyada na ruke
+  let closed = false;
+
+  function hide() {
+    if (closed) return;
+    closed = true;
+    pre.classList.add('done');
+    root.classList.remove('ab-lock');
+    setTimeout(() => pre.remove(), 1000);
+  }
+  const onReady = () => setTimeout(hide, Math.max(0, MIN - (performance.now() - start)));
+
+  root.classList.add('ab-lock');
+  document.readyState === 'complete' ? onReady() : addEventListener('load', onReady);
+  setTimeout(hide, MAX);
+})();
 
 const RATE=278; // 1 USD = PKR (yahan se rate badlein)
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
