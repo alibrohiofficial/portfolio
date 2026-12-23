@@ -95,6 +95,9 @@ i.brand.big.wordpress {
     margin: 0 auto 20px;
 }
 
+
+dialog#quote form#form input, dialog#quote form#form select, dialog#quote form#form textarea {border: unset !important;background: transparent;border-bottom: 1px solid #fff !important;border-radius: 0 !important;margin: 0 0;padding: 4px 0 !important;outline: none !important;width: 100%;}
+
 #tl time {
     background: linear-gradient(
   90deg,
