@@ -8,7 +8,7 @@ $$('.rv').forEach(e=>io.observe(e));
 $('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#links').classList.toggle('open'));
 $$('#links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
 // projects
-let filter='all',limit=15;
+let filter='all',limit=10;
 const press=(g,b)=>$$(g+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const all=$$('.item');
 function show(){const t=$('#q').value.toLowerCase(),g=$('#cat').value,dir=+$('#sort').value;
