@@ -1115,10 +1115,6 @@ dialog#quote h2 {
     width: 100% !important;
 }
 
-dialog#quote form#form input.sr[name="_gotcha"] ~ label:nth-child(7), dialog#quote form#form input.sr[name="_gotcha"] ~ label:nth-child(8), dialog#quote form#form input.sr[name="_gotcha"] ~ label:nth-child(9) {
-    display: none !important;
-}
-	
 	
 }
 
